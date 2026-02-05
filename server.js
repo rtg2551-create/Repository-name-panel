@@ -1,7 +1,8 @@
 const express = require("express");
 const fs = require("fs");
 const app = express();
-const PORT = 3000;
+
+const PORT = process.env.PORT || 3000;
 
 app.use(express.urlencoded({ extended: true }));
 
@@ -294,11 +295,14 @@ app.post("/delete", (req, res) => {
   res.redirect("/admin");
 });
 
-/* ================== START SERVER ================== */
+/* ============== ROUTES ============== */
+
+app.get("/", (req, res) => {
+  res.send("RTG Panel Online ✅");
+});
+
+/* ============== START SERVER ============== */
 
 app.listen(PORT, () => {
-  console.log("Server running at http://127.0.0.1:" + PORT);
-});
-app.get("/", (req, res) => {
-    res.send("RTG Panel Online ✅");
+  console.log("Server running on port", PORT);
 });
